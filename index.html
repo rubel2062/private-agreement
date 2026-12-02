@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0a0a0b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rental Agreement">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>Private Vehicle Rental Agreement</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clear, trustworthy paperwork from a local Darwin hire business
+   IDEA: the paper hire contract on a clipboard, made phone-friendly
+   PICTURE: the form itself, with a booking summary card on top
+   COLOUR and TYPE: white + ink, orange #f26a1b, yellow #ffc21a; Jost
+   LAYOUT: one calm column, numbered sections, big sticky action */
+:root{--bg:#f4f1eb;--card:#fbf9f5;--ink:#0a0a0b;--mut:#6f6a62;--line:#e2dcd1;--or:#e2642a;--ye:#f2c108;--ok:#1d7a3a;--bad:#c62828}
+*{box-sizing:border-box;min-width:0}
+html,body{max-width:100%;overflow-x:hidden}
+html{touch-action:pan-y}
+input,select,textarea{max-width:100%;min-width:0}
+input[type=date],input[type=datetime-local],input[type=time]{-webkit-appearance:none;appearance:none;display:block;width:100%;min-height:46px;text-align:left}
+input[type=datetime-local]::-webkit-date-and-time-value{text-align:left}
+.grid>div,.card,.row>*{min-width:0;max-width:100%}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Jost,'Futura',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+header{background:var(--ink);color:#f4f1eb;padding:10px max(5vw,16px);display:flex;align-items:center;gap:12px;border-bottom:3px solid var(--or)}
+.logoimg{height:64px;width:auto;display:block}
+.logo{font:700 24px/1 Jost,'Futura',system-ui,sans-serif;letter-spacing:-.5px}.logo b{color:var(--or)}.logo i{font-style:normal;color:var(--ye)}
+header small{color:#cfcfcf;margin-left:auto;font-size:13px;text-align:right}
+main{max-width:720px;margin:0 auto;padding:20px 16px 120px}
+h1{font:500 32px/1.08 Jost,'Futura',system-ui,sans-serif;letter-spacing:-.03em;margin:8px 0 6px;text-wrap:balance}
+h2{font:500 19px/1.2 Jost,'Futura',system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 12px}
+.lead{color:var(--mut);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 16px}
+.sum{background:var(--ink);color:#fff;border:0}
+.sum h2{color:var(--ye)}
+.sum dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 16px;margin:0}
+.sum dt{font-size:13px;color:#bdbdbd}.sum dd{margin:0;font-weight:600}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.full{grid-column:1/-1}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+input,select,textarea{width:100%;font:16px Jost,'Futura',sans-serif;padding:11px 12px;border:1.5px solid #cfc9be;border-radius:10px;background:#fff;color:var(--ink);min-height:46px}
+textarea{min-height:70px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--ye);border-color:var(--ink)}
+.err input,.err .drop,.err .pad{border-color:var(--bad)}
+.hint{font-size:13px;color:var(--mut);margin-top:3px}
+.terms{max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fbfaf7;font-size:14px}
+.terms h3{font:500 15px Jost,'Futura',system-ui,sans-serif;margin:14px 0 4px}.terms p,.terms ul{margin:4px 0}.terms ul{padding-left:20px}
+.drop{border:2px dashed #cfc9be;border-radius:12px;padding:12px;display:flex;gap:12px;align-items:center;cursor:pointer;background:#fff;min-height:84px}
+.drop img{width:84px;height:60px;object-fit:cover;border-radius:6px;background:#eee;flex:none}
+.drop .ph{width:84px;height:60px;border-radius:6px;background:#f1ede5;display:grid;place-items:center;flex:none;font-size:26px;color:var(--or)}
+.drop input{display:none}
+.drop{align-items:flex-start;cursor:default}
+.pbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.pbtns .btn{width:auto;min-height:42px;padding:8px 12px;font-size:14px;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.chip{font:500 13px Jost,'Futura',sans-serif;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 10px;cursor:pointer;color:var(--ink)}.chip:hover{border-color:var(--or)}
+.req{font-size:12px;font-weight:600;color:var(--bad)}.opt{font-size:12px;font-weight:600;color:var(--mut)}
+.check{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-size:15px}
+.check input{width:24px;height:24px;min-height:0;flex:none;margin-top:1px;accent-color:var(--or)}
+.pad{border:1.5px solid #cfc9be;border-radius:12px;background:#fff;position:relative;height:clamp(240px,45vh,340px);touch-action:none;margin-top:10px}
+.pad canvas{touch-action:none}
+.fs{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom))}
+.fs h3{font:500 17px Jost,'Futura',system-ui,sans-serif;margin:4px 4px 2px}.fs p{margin:0 4px 8px;color:var(--mut);font-size:14px}
+.fs .pad{flex:1;height:auto;margin:0}
+.fs .row{margin-top:10px;flex-wrap:nowrap}.fs .row>*{flex:1 1 0}
+body.fsopen{overflow:hidden}
+.pad canvas{position:absolute;inset:0;width:100%;height:100%}
+.pad span{position:absolute;left:18px;bottom:14px;right:18px;border-top:1.5px solid #bbb;padding-top:6px;font-size:14px;color:#888;pointer-events:none}
+.pad .x{position:absolute;left:18px;bottom:42px;font:600 28px Jost,'Futura',sans-serif;color:#bbb;pointer-events:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 16px Jost,'Futura',sans-serif;letter-spacing:.01em;border:0;border-radius:12px;padding:14px 18px;min-height:52px;cursor:pointer;background:var(--or);color:#fff;width:100%;text-decoration:none}
+.btn.alt{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.wa{background:#1fa855}
+.btn.sm{width:auto;min-height:40px;padding:8px 14px;font-size:15px}
+.btn:focus-visible{outline:3px solid var(--ye);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.row>*{flex:1 1 200px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(246,244,240,.96);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.bar div{max-width:720px;margin:0 auto}
+.msg{font-size:14px;color:var(--bad);margin:0 0 8px;display:none}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding:4px 0}.thumbs img{height:150px;border:1px solid var(--line);border-radius:6px;flex:none}
+.step{display:flex;gap:10px;align-items:flex-start;margin:14px 0}.step>b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ye);display:grid;place-items:center;font-family:Jost}
+.linkbox{word-break:break-all;font-size:13px;background:#f1ede5;padding:10px;border-radius:8px}
+.hide{display:none!important}
+.ok{color:var(--ok);font-weight:600}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}h1{font-size:27px}header small{display:none}}
+</style>
+</head>
+<body>
+<header><div class="logo" id="logoSlot"><span style="font-weight:600;font-size:21px;letter-spacing:-.3px">Private Vehicle Rental Agreement</span></div><small>Owner to renter · Darwin NT<br>0450 426 747 · rubelhowlader.bd@gmail.com</small></header>
+<main id="app"></main>
+<div class="fs hide" id="fs" role="dialog" aria-label="Sign full screen"><h3>Sign here</h3><p id="fsName">Use your finger and take your time.</p>
+ <div class="pad" id="w-fsig"><canvas id="fsig"></canvas><i class="x">✕</i><span>Signature</span></div>
+ <div class="row"><button class="btn alt sm" id="fclear" type="button">Clear</button><button class="btn alt sm" id="fcancel" type="button">Cancel</button><button class="btn sm" id="fdone" type="button">Use this signature</button></div></div>
+<div class="bar hide" id="bar"><div><p class="msg" id="msg"></p><button class="btn" id="mainBtn"></button></div></div>
+
+<script>
+{
+const OWNER_WA = '61450426747';
+/* No logo in the private agreement. */
+const LOGO = '';
+let LOGO_IMG = null;
+/* PRIVATE MODE: /private (owner page) and /p/... (customer links) make an agreement between the
+   vehicle's registered owner and the renter as individuals, with no business name. */
+const PV = true;
+const PV_EMAIL = 'rubelhowlader.bd@gmail.com';
+if(PV){
+  document.title = 'Private Vehicle Rental Agreement';
+  document.getElementById('logoSlot').innerHTML = '<span style="font-weight:600;font-size:21px;letter-spacing:-.3px">Private Vehicle Rental Agreement</span>';
+  document.querySelector('header small').innerHTML = 'Owner to renter · Darwin NT<br>0450 426 747 · ' + PV_EMAIL;
+}
+/* Who the renter deals with: the person who signs for the Owner. */
+const who = a => (a && (a.oSigner || a.oName)) || 'the Owner';
+/* Fleet: weekly rate and bond */
+const FLEET=[['Honda','HR-V',290,1000],['Toyota','Corolla',245,500],['Honda','City',255,500],['Mazda','3',260,500],['Mazda','2',240,500]];
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const enc = o => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const dec = s => JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/')))));
+const fmtDT = v => { if(!v) return ''; const d=new Date(v); return isNaN(d)? v : d.toLocaleString('en-AU',{weekday:'short',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'}); };
+const money = v => { if(v===''||v==null) return ''; const n=Number(v); return '$'+(isFinite(n)? n.toLocaleString('en-AU',{maximumFractionDigits:2}) : v); };
+
+/* ---------- Owner setup fields ---------- */
+const OWNER_FIELDS = [
+ ['Owner details',[['oName','Owner','Maria Akter'],['oSigner','Signed by (Authorised Representative)','Rubel Howlader'],['oPhone','Owner phone','0450 426 747'],['oAddr','Owner address','2/123 Playford Street, Parap NT',1],['oEmail','Owner email','rubelhowlader.bd@gmail.com'],['oAlt','Alternative contact','0468 490 743']]],
+ ['Vehicle',[['make','Make',''],['model','Model',''],['year','Year',''],['color','Colour',''],['rego','Registration number',''],['vin','VIN','']]],
+ ['Rental period',[['start','Start date & time','', 0,'datetime-local'],['end','End date & time','',0,'datetime-local'],['pickup','Pick-up location','2/123 Playford Street, Parap NT',1,'list:2/123 Playford Street, Parap NT|Darwin Airport|Darwin CBD|Palmerston'],['ret','Return location','2/123 Playford Street, Parap NT',1,'list:2/123 Playford Street, Parap NT|Darwin Airport|Darwin CBD|Palmerston']]],
+ ['Rate & payment',[['rate','Rental rate ($)','240'],['per','Per','Week',0,'select:Day,Week,Month'],['bond','Security bond ($)','500'],['total','Total rent payable ($), excluding bond',''],['pay','Payment method','Bank transfer'],['extras','Extras','',1,'select:None,Additional driver ($5/day),Child seat ($8/day),Excess reduction ($25/day),Esky and camping chairs ($10/day),Additional driver + excess reduction,Other – see notes'],['driver2','Additional driver name & licence no. (if any)','',1]]],
+ ['Fuel & mileage',[['fuel','Fuel level at pickup','Full'],['odo','Odometer at pickup (km)',''],['kmLimit','Mileage limit (km per day)','300'],['kmCharge','Excess mileage charge ($ per km)','0.25'],['rsa','Roadside assistance area (km from Darwin City)','50'],['fuelFee','Fuel replacement service fee ($)','']]],
+ ['Insurance & fees',[['ins','Insurance status','Covered by comprehensive insurance arranged by the Owner',1,'select:Covered by comprehensive insurance arranged by the Owner,Not insured for rental use – Renter must arrange and provide evidence of insurance before collecting the vehicle'],['excess','Insurance excess payable by Renter ($)','4000'],['late','Late return fee ($ per hour)',''],['clean','Cleaning fee ($)',''],['key','Lost key replacement fee ($)','']]],
+ ['Vehicle condition (Attachment A)',[['ext','Exterior condition','',1,'area'],['int','Interior condition','',1,'area'],['damage','Existing damage','',1,'area']]]
+];
+
+const OWNER_FIELDS_PV = OWNER_FIELDS.map(([t,f]) => [t, f.map(r => {
+  const [id] = r;
+  if(id==='oName') return ['oName','Owner (registered owner of the vehicle)','Maria Akter',0,'select:Maria Akter,Rubel Howlader'];
+  if(id==='oSigner') return ['oSigner','Signed by','Rubel Howlader'];
+  if(id==='oEmail') return ['oEmail','Owner email',PV_EMAIL];
+  if(id==='ins') return ['ins','Insurance status','Not insured for rental use – Renter must arrange and provide evidence of insurance before collecting the vehicle',1,'select:Not insured for rental use – Renter must arrange and provide evidence of insurance before collecting the vehicle,Covered by comprehensive insurance arranged by the Owner'];
+  return r; })]);
+const FIELDS = () => PV ? OWNER_FIELDS_PV : OWNER_FIELDS;
+const OWNER_KEY = PV ? 'pra-private-owner-v1' : 'pra-owner-v6';
+function ownerView(){
+  const saved = store.get(OWNER_KEY) || {};
+  if(!PV){ if(saved.oName==='Rubel Howlader' || /Maria Akter/i.test(saved.oName||'')) delete saved.oName;
+  if(/gmail\.com/i.test(saved.oEmail||'')) delete saved.oEmail; }
+  let h = `<h1>${PV?'New private rental agreement':'New rental agreement'}</h1><p class="lead">${PV?'Owner-to-renter agreement with no business name. Pick the car\'s registered owner, then fill':'Fill'} in the car and price, then send the link to your customer. They add their details, ID photos and signature, and send it all back to your WhatsApp.</p>`;
+  for(const [title,fields] of FIELDS()){
+    h += `<section class="card"><h2>${title}</h2><div class="grid">`;
+    for(const [id,lab,def,full,type] of fields){
+      const keep = (id.startsWith('o') && id!=='odo') || ['pay','per','kmLimit','ins','late','clean','key','fuelFee','kmCharge','rsa','pickup','ret'].includes(id);
+      const val = keep && saved[id]!=null ? saved[id] : def;
+      let input;
+      if(type && type.startsWith('select:')) input = `<select id="${id}">${type.slice(7).split(',').map(o=>`<option${o===val?' selected':''}>${esc(o)}</option>`).join('')}</select>`;
+      else if(type==='area') input = `<textarea id="${id}">${esc(val)}</textarea>`;
+      else if(type && type.startsWith('list:')) input = `<input id="${id}" list="${id}-l" value="${esc(val)}" autocomplete="off"><datalist id="${id}-l">${type.slice(5).split('|').map(o=>`<option value="${esc(o)}">`).join('')}</datalist><span class="chips">${type.slice(5).split('|').map(o=>`<button type="button" class="chip" data-fill="${id}" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</span>`;
+      else input = `<input id="${id}" type="${type||'text'}" value="${esc(val)}" ${/\(\$/.test(lab)?'inputmode="decimal"':''}>`;
+      h += `<div class="${full?'full':''}"><label for="${id}">${lab}</label>${input}</div>`;
+    }
+    h += `</div></section>`;
+  }
+  h += `<section class="card"><h2>Your signature (Owner)</h2><div class="pad" id="w-osig"><canvas id="osig"></canvas><span>Sign here once — it's remembered for next time</span></div><div class="row"><button class="btn alt sm" id="oclear" style="flex:0 0 auto">Clear signature</button></div><p class="hint">Goes into every agreement you send, so the customer receives a fully signed copy.</p></section>`;
+  h += `<section class="card"><h2>Customer's contact (optional)</h2><div class="grid"><div><label for="cPhone">Mobile number</label><input id="cPhone" inputmode="tel" placeholder="e.g. 0412 345 678"></div><div><label for="cEmail">Email</label><input id="cEmail" type="email" inputmode="email" placeholder="e.g. name@gmail.com"></div></div><p class="hint">Lets you send the link straight to them by WhatsApp, SMS or email.</p></section>
+  <section class="card hide" id="out"><h2>Link ready</h2><div class="linkbox" id="link"></div>
+   <div class="row"><button class="btn alt sm" id="copy">Copy link</button><a class="btn wa sm" id="sendWa" target="_blank" rel="noopener">Send by WhatsApp</a><a class="btn alt sm" id="sendSms">Send by SMS</a><a class="btn alt sm" id="sendEmail">Send by email</a><a class="btn alt sm" id="preview" target="_blank" rel="noopener">Preview as customer</a></div>
+   <p class="hint" id="expInfo"></p><p class="hint" id="copied"></p></section>`;
+  $('#app').innerHTML = h;
+  $('#bar').classList.remove('hide');
+  $('#mainBtn').textContent = 'Create customer link';
+  $('#mainBtn').onclick = makeLink;
+  $('#extras').onchange = e => { $('#excess').value = /excess reduction/i.test(e.target.value) ? '500' : '4000'; };
+  ['start','end','rate','per'].forEach(i=>$('#'+i).addEventListener('input',calcTotal)); $('#per').addEventListener('change',calcTotal);
+  $('#total').addEventListener('input',()=>{ $('#total').dataset.manual = $('#total').value ? '1' : ''; });
+  document.querySelectorAll('[data-fill]').forEach(b=>b.onclick=()=>{ const i=$('#'+b.dataset.fill); i.value=b.dataset.v; i.focus(); });
+  oSig = setupPad('osig','w-osig','oclear', s => { try{ localStorage.setItem('pra-osig2', JSON.stringify(sigEncode(s.strokes)||[])); }catch(e){} });
+  try{ const u=JSON.parse(localStorage.getItem('pra-osig2')||'[]'); if(u.length) requestAnimationFrame(()=>oSig.drawStrokes(u)); }catch(e){}
+}
+let oSig;
+// Rent for the whole period (minimum two weeks, extra days pro rata), excluding the bond.
+function calcTotal(){
+  const t=$('#total'); if(t.dataset.manual) return;
+  const st=new Date($('#start').value), en=new Date($('#end').value), rate=Number($('#rate').value), per=$('#per').value;
+  if(isNaN(st)||isNaN(en)||!(rate>0)||en<=st){ return; }
+  const days=Math.max(14, Math.ceil((en-st)/864e5 - 0.01));
+  const tot = per==='Week' ? rate/7*days : per==='Day' ? rate*days : per==='Month' ? rate*12/365*days : NaN;
+  if(isFinite(tot)) t.value = String(Math.round(tot*100)/100);
+}
+
+function intlPhone(p){ p=(p||'').replace(/\D/g,''); if(p.startsWith('0')) p='61'+p.slice(1); return p; }
+
+async function makeLink(){
+  const d = {};
+  for(const [,fields] of FIELDS()) for(const [id] of fields) d[id] = $('#'+id).value.trim();
+  store.set(OWNER_KEY, d);
+  if(oSig.empty || !oSig.strokes.length){ $('#w-osig').classList.add('err'); $('#w-osig').scrollIntoView({behavior:'smooth',block:'center'}); return; }
+  d.sg = sigEncode(oSig.strokes);
+  d.made = Date.now();
+  d.ref = (PV?'PVT-':'GNT-') + Date.now().toString(36).toUpperCase();
+  d.exp = Date.now() + 24*60*60*1000;
+  for(const k in d) if(d[k]==='') delete d[k];
+  const url = location.origin + (PV?'/p/':'/s/') + await packData(d);
+  const car = [d.year,d.make,d.model].filter(Boolean).join(' ') || 'your rental car';
+  const expTxt = new Date(d.exp).toLocaleString('en-AU',{timeZone:'Australia/Darwin',weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+  const text = `Hi, this is ${who(d)}. Please fill in and sign your rental agreement for ${car}: ${url}\n\nThis link is valid for 24 hours (until ${expTxt}, Darwin time).`;
+  const cp = intlPhone($('#cPhone').value);
+  $('#out').classList.remove('hide');
+  $('#link').textContent = 'Agreement ' + d.ref + ' for ' + car + ' — ' + url.slice(0,48) + '…';
+  $('#sendWa').href = 'https://wa.me/' + cp + '?text=' + encodeURIComponent(text);
+  $('#sendSms').href = 'sms:' + ($('#cPhone').value.replace(/\s/g,'')) + (/iPhone|iPad/.test(navigator.userAgent)?'&':'?') + 'body=' + encodeURIComponent(text);
+  const em = $('#cEmail').value.trim();
+  const ebody = `Hi,\n\nThank you for renting with us. Please open the link below to fill in your details, add photos of your driver licence (and passport, if available), read and sign your rental agreement for ${car}:\n\n${url}\n\nThis link is valid for 24 hours (until ${expTxt}, Darwin time).\n\nWhen you've signed, you can send the signed agreement back to us by email or WhatsApp.\n\nKind regards,\n${who(d)}\n0450 426 747`;
+  $('#sendEmail').href = 'mailto:' + encodeURIComponent(em).replace(/%40/g,'@') + '?subject=' + encodeURIComponent('Your vehicle rental agreement ' + d.ref) + '&body=' + encodeURIComponent(ebody);
+  $('#expInfo').innerHTML = '<b>Valid for 24 hours</b> — expires ' + expTxt + ' (Darwin time). After that, create a new link.';
+  $('#preview').href = url;
+  $('#copy').onclick = async () => { try{ await navigator.clipboard.writeText(text); $('#copied').textContent='Copied — paste it into any chat.'; }catch(e){ $('#copied').textContent='Press and hold the link above to copy it.'; } };
+  $('#out').scrollIntoView({behavior:'smooth'});
+}
+
+/* ---------- Agreement text ---------- */
+function sections(a){
+  const v = x => x || '—';
+  return [
+   {h:'Important terms and conditions', p:['By signing this Agreement, the Renter acknowledges and agrees that:'], n:[
+    'The Renter is solely responsible for all traffic infringements, parking fines, toll charges, speeding offences, red-light camera offences, demerit point penalties, and any other penalties incurred during the rental period. Any infringement notices received by the Owner relating to the rental period may be transferred or nominated to the Renter.',
+    'The Renter is responsible for all loss, theft, or damage to the vehicle occurring during the rental period, including any insurance excess and any costs not covered by insurance.',
+    'The Renter must immediately notify the Owner of any accident, theft, damage, breakdown, or incident involving the vehicle.',
+    'No person other than the Renter or a driver authorized in writing by the Owner may drive the vehicle.',
+    'The vehicle must be returned on the agreed date, time, and location. Late returns may incur additional charges.',
+    'If the Renter wishes to return the vehicle before the agreed end date, the Renter must give the Owner at least one (1) week\'s notice. Otherwise, one (1) week\'s rent will be deducted from the security bond.',
+    'Smoking, vaping, and the transport of illegal substances inside the vehicle are strictly prohibited.',
+    'The Owner reserves the right to terminate this Agreement and recover possession of the vehicle if any term of this Agreement is breached.',
+    'By signing this Agreement, the Renter confirms that they have read, understood, and accepted all terms and conditions contained in this Agreement.']},
+   {h:'1. Vehicle details', kv:[['Make',a.make],['Model',a.model],['Year',a.year],['Colour',a.color],['Registration number',a.rego],['VIN',a.vin]], p:['The vehicle is owned by and registered to the Owner named in this Agreement. This is a private agreement between the Owner and the Renter as individuals; no company, business or business name is a party to it. The Renter\'s obligations under this Agreement are owed to the Owner personally.'].concat(a.oSigner && a.oSigner!==a.oName ? [a.oSigner+' signs this Agreement on behalf of the Owner, '+a.oName+', under the Owner\'s written Letter of Authority.'] : [])},
+   {h:'2. Rental period', kv:[['Start date & time',fmtDT(a.start)],['End date & time',fmtDT(a.end)],['Pick-up location',a.pickup],['Return location',a.ret]], p:['Minimum hire: The minimum rental period is two (2) weeks. Days beyond the first two weeks are charged pro rata at the weekly rate.']},
+   {h:'3. Rental rate and payment', kv:[['Rental rate',a.rate?`${money(a.rate)} per ${a.per}`:''],['Security bond (refundable)',money(a.bond)],['Total rent payable (excluding bond)',money(a.total)],['Payment method',a.pay],['Extras',a.extras&&a.extras!=='None'?a.extras:''],['Additional driver',a.driver2]],
+    p:['The security bond will be refunded within fourteen (14) days after the vehicle is returned, provided there are no outstanding damages, fines, tolls, fuel charges, cleaning charges, late return fees, early return charges, or breaches of this Agreement. The Owner may deduct any amounts owing from the security bond before refunding the balance.']},
+   {h:'4. Driver eligibility', p:['The Renter confirms that:'], b:['They are 21 years of age or older.',"They hold a current and valid full (not learner or provisional) driver's license and have held it for at least one year.","If their license is not in English, they will carry an International Driving Permit or an official English translation with it at all times.","They hold a current and valid driver's license.",'They are legally permitted to drive in Australia.','They will immediately notify the Owner of any license suspension, cancellation, restriction, or medical condition affecting their ability to drive.','They will provide identification and license details upon request.']},
+   {h:'5. Fuel and mileage', kv:[['Fuel level at pickup',a.fuel],['Mileage limit',/^\d/.test(a.kmLimit||'')?a.kmLimit+' km per day, added up over the whole rental period':a.kmLimit],['Excess mileage charge',a.kmCharge?money(a.kmCharge)+' per km':''],['Fuel replacement service fee',money(a.fuelFee)]],
+    p:['Fuel Policy: The vehicle must be returned with the same fuel level as provided at pickup. If returned with less fuel, the Owner may charge for fuel replacement plus a service fee.']},
+   {h:'6. Use of vehicle', p:['The Renter agrees:'], b:['To use the vehicle only for lawful purposes.','Not to drive under the influence of alcohol or drugs.','Not to use the vehicle for racing, speed testing, or illegal activities.','To drive on sealed roads only. The vehicle must not be driven on gravel or unsealed roads, 4WD tracks, beaches, or flooded roads.','Not to drive the vehicle off-road without written permission.','Not to tow any vehicle or trailer without written approval.','Not to carry hazardous materials.','Not to use the vehicle for rideshare, courier, delivery, or commercial purposes without written consent.','Not to sublease, lend, or otherwise allow any unauthorized person to use the vehicle.','To keep the vehicle secure when unattended.','To return the vehicle in the same condition as received, excluding fair wear and tear.']},
+   {h:'7. Insurance and liability', kv:[['Vehicle insurance status',a.ins],['Insurance excess payable by Renter',money(a.excess)]], p:['The Renter is responsible for:'],
+    b:['The applicable insurance excess.','Any loss or damage to the vehicle occurring during the rental period.','Any damage, repair costs, replacement costs, towing charges, recovery costs, storage fees, loss of use charges, or related expenses not covered by insurance.',"Any claim rejected, reduced, or excluded by the insurer due to the Renter's actions, negligence, breach of this Agreement, use by an unauthorized driver, driving under the influence, reckless driving, illegal activity, or any excluded circumstance.",'All loss or damage caused by driving on unsealed roads, 4WD tracks, beaches or through floodwater, which is not covered by insurance.'],
+    p3:['Where the vehicle is covered by insurance arranged by the Owner and the Renter has complied with this Agreement, the Renter\'s liability for loss of or damage to the vehicle is limited to the insurance excess stated above.'], p2:['Where the cost of repairs, replacement, towing, or related expenses exceeds the security bond amount, the Renter agrees to pay the outstanding balance within seven (7) days of receiving written notice from the Owner.']},
+   {h:'8. Vehicle condition and inspection', pre:['A joint vehicle inspection will be conducted at pickup and return. Any existing damage at pickup is recorded below. The Renter is encouraged to take timestamped photographs and videos of the vehicle at pickup and return, and the Owner may do the same. These photographs and videos form part of the condition record.'], kv:[['Exterior condition at pickup',a.ext],['Interior condition at pickup',a.int],['Existing damage at pickup',a.damage||'None recorded'],['Fuel level at pickup',a.fuel],['Odometer at pickup',a.odo?a.odo+' km':'']]},
+   {h:'9. Accident procedure', p:['In the event of an accident, theft, or damage, the Renter must:'], b:['Notify police where required by law and obtain a police report if applicable.','Exchange details with all involved parties.','Take photographs of the scene and damage.','Notify the Owner immediately.','Provide a written incident report within 24 hours.'], p2:['Failure to comply may result in the Renter being liable for all resulting costs.']},
+   {h:'10. Breakdowns and mechanical issues', b:['The Owner is responsible for routine maintenance.','The Renter must immediately report warning lights, faults, tire damage, or mechanical issues.','Repairs exceeding $100 require prior approval from the Owner unless emergency repairs are required for safety reasons.','The Renter is responsible for costs resulting from negligence, misuse, running out of fuel, lost keys, flat batteries caused by user error, or avoidable tire damage.'],
+    kv:[['Roadside assistance area','Within '+(a.rsa||'50')+' km of Darwin City']],
+    p2:['Roadside assistance: Roadside assistance arranged by the Owner only covers breakdowns within '+(a.rsa||'50')+' km of Darwin City. If the vehicle breaks down more than '+(a.rsa||'50')+' km from Darwin City, the Renter is responsible for arranging, and paying for, the roadside assistance, towing, recovery and repairs needed to get the vehicle back on the road and back to Darwin, as well as their own travel and accommodation costs. The Renter must contact the Owner first, and repairs over $100 still need the Owner\'s approval unless they are urgently needed for safety.',
+     'Long trips and regional travel: Before every trip more than '+(a.rsa||'50')+' km from Darwin City (for example to Katherine, Kakadu, Litchfield or other regional areas), the Renter must tell the Owner where they are going and when, by phone, SMS, WhatsApp or email, preferably at least 24 hours before leaving. This lets the Owner check whether the vehicle needs any maintenance before the long journey. If the Owner asks to inspect or service the vehicle before the trip, the Renter must make it available at an agreed time and place in Darwin.',
+     'Mechanical faults: If a breakdown outside the roadside assistance area is caused by a mechanical fault that is not the Renter\'s fault, and the Renter told the Owner about the trip before leaving, the Owner will repay the reasonable towing and repair costs the Owner approved, once the Renter provides receipts. This does not limit any rights the Renter has under the Australian Consumer Law.']},
+   {h:'11. Emergency contact', kv:[['Owner contact number',a.oPhone],['Alternative contact number',a.oAlt]]},
+   {h:'12. Early return, extensions, late return and repossession', pre:['Early return: If the Renter wishes to return the vehicle before the agreed end date, the Renter must give the Owner at least one (1) week\'s notice by phone, SMS, WhatsApp or email. If less than one week\'s notice is given, one (1) week\'s rent will be deducted from the security bond.','Extensions: If the Renter wishes to keep the vehicle beyond the agreed end date, the Renter must ask the Owner before that date. Extensions depend on availability and are charged at the agreed rate.'], kv:[['Late return fee',a.late?money(a.late)+' per hour':'']], p:['If the vehicle is not returned as agreed, the Owner may:'], b:['Charge additional rental fees.',"Recover the vehicle at the Renter's expense.",'Report the vehicle to authorities if necessary.']},
+   {h:'13. Additional terms', kv:[['Smoking / vaping','Strictly prohibited inside the vehicle'],['Pets','Not permitted unless approved in writing by the Owner'],['Cleaning fee (if required)',money(a.clean)],['Lost key replacement fee',money(a.key)]], p:['The Renter is responsible for replacement of missing accessories, keys, documents, or equipment supplied with the vehicle.','Lost or damaged keys: If any key supplied with the vehicle is lost, stolen or damaged during the rental period, the Renter must replace it with a key of the same type and function, at the Renter\'s cost. For example, a lost remote key or smart key must be replaced with a matching remote or smart key that is cut and programmed to the vehicle by an authorised dealer or licensed automotive locksmith; a basic key that does not have the same functions is not an acceptable replacement. If the Renter does not arrange the replacement, the Owner may arrange it and the Renter must pay the reasonable cost, including the key, cutting, programming, and any towing or call-out fees needed to do this.']},
+   {h:'14. Termination', p:['This Agreement may be terminated immediately if:'], b:['The Renter breaches any provision of this Agreement.','The vehicle is used unlawfully.','The vehicle is placed at unreasonable risk.','The Renter provides false or misleading information.'], p2:["The Owner may repossess the vehicle at the Renter's expense."]},
+   {h:'15. Dispute resolution', p:['The parties agree to attempt to resolve any dispute through good-faith negotiation before commencing legal proceedings.']},
+   {h:'16. Governing law', p:['This Agreement is governed by the laws of the Northern Territory of Australia.']},
+   {h:'17. General terms', n:[
+    'Australian Consumer Law: Nothing in this Agreement excludes, restricts or modifies any right or remedy the Renter has under the Australian Consumer Law, including the consumer guarantees, that cannot lawfully be excluded.',
+    'Charges and deductions: Before deducting any amount from the security bond or asking the Renter to pay any charge under this Agreement, the Owner will give the Renter an itemised list of the amounts and, where available, supporting evidence such as photographs, quotes, invoices or infringement notices.',
+    'Fines and tolls: The Renter agrees that the Owner may nominate the Renter as the driver responsible for any infringement, toll or offence during the rental period, and may give the Renter\'s name, address, date of birth and licence details to the relevant authority or toll operator for that purpose.',
+    'Privacy and identification: The Renter consents to the Owner collecting and keeping copies of the Renter\'s driver licence and passport and the personal details in this Agreement, to verify identity, manage the rental, recover amounts owing, deal with fines, tolls, insurers and police, and meet legal obligations. The Owner will store this information securely, will not sell it, and will keep it only for as long as needed for these purposes or as required by law. The Renter may ask to see or correct their information.',
+    'Notices: Any notice under this Agreement, including written notice, may be given by SMS, WhatsApp or email using the contact details in this Agreement.',
+    'Accurate information: The Renter declares that all information and documents provided are true, current and belong to the Renter.',
+    'Electronic signing: The parties agree that this Agreement may be signed electronically, that an electronic signature has the same effect as a handwritten signature, and that the signed electronic copy is an original. Each party will keep a copy.',
+    'Entire agreement: This Agreement, including the details and condition record above, is the entire agreement between the parties for this rental. Any change must be agreed in writing, which may be by SMS, WhatsApp or email.',
+    'Severability: If any part of this Agreement is found to be invalid or unenforceable, that part is removed and the rest of this Agreement continues to apply.']}
+  ];
+}
+function termsHTML(a){
+  return sections(a).map(s=>`<h3>${esc(s.h)}</h3>`+(s.pre||[]).map(t=>`<p>${esc(t)}</p>`).join('')+
+   (s.kv?`<ul>${s.kv.map(([k,x])=>`<li><b>${esc(k)}:</b> ${esc(x||'—')}</li>`).join('')}</ul>`:'')+
+   (s.p||[]).map(t=>`<p>${esc(t)}</p>`).join('')+
+   (s.n?`<ol>${s.n.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>`:'')+
+   (s.b?`<ul>${s.b.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:'')+
+   (s.p3||[]).map(t=>`<p>${esc(t)}</p>`).join('')+(s.p2||[]).map(t=>`<p>${esc(t)}</p>`).join('')).join('');
+}
+
+/* ---------- Customer view ---------- */
+const CUST = [['rName','Full name (as on licence)','text','name'],['rPhone','Mobile number','tel','tel'],['rEmail','Email','email','email'],['rAddr','Address in Australia','text','street-address',1],['rLic',"Driver's licence number",'text','off'],['rExp','Licence expiry date','date','off'],['rState','Issuing state / territory / country','text','off'],['rDob','Date of birth','date','bday']];
+const PHOTOS = [['pLicF','Driver licence – front',1],['pLicB','Driver licence – back',1],['pPass','Passport photo page',0]];
+let A, photos = {}, sig, files = [];
+
+function custView(){
+  const car = [A.year,A.make,A.model].filter(Boolean).join(' ') || 'Rental vehicle';
+  $('#app').innerHTML = `
+  <h1>Your rental agreement</h1><p class="lead">Takes about 3 minutes. Have your driver licence ready (and your passport, if you have it with you).</p>
+  <section class="card sum"><h2>${esc(car)}${A.rego?' · '+esc(A.rego):''}</h2><dl>
+   <div><dt>Pick-up</dt><dd>${esc(fmtDT(A.start)||'To be confirmed')}</dd></div><div><dt>Return</dt><dd>${esc(fmtDT(A.end)||'To be confirmed')}</dd></div>
+   <div><dt>Rate</dt><dd>${esc(A.rate?money(A.rate)+' per '+A.per.toLowerCase():'—')}</dd></div><div><dt>Bond (refundable)</dt><dd>${esc(money(A.bond)||'—')}</dd></div>
+   <div><dt>Total payable</dt><dd>${esc(money(A.total)||'—')}</dd></div><div><dt>Payment</dt><dd>${esc(A.pay||'—')}</dd></div><div><dt>Kilometres included</dt><dd>${esc(/^\d/.test(A.kmLimit||'')?A.kmLimit+' km a day':(A.kmLimit||'—'))}</dd></div><div><dt>Roadside assistance</dt><dd>${esc('Within '+(A.rsa||'50')+' km of Darwin City')}</dd></div><div><dt>Damage excess</dt><dd>${esc(money(A.excess)||'—')}</dd></div></dl></section>
+  <section class="card"><h2>1. Your details</h2><div class="grid">${CUST.map(([id,l,t,ac,full])=>`<div class="${full?'full':''}" id="w-${id}"><label for="${id}">${l}</label><input id="${id}" type="${t}" autocomplete="${ac}"></div>`).join('')}</div></section>
+  <section class="card"><h2>2. Photos of your ID</h2><p class="hint" style="margin:-4px 0 12px">Licence front and back are required. Passport is optional.</p><div class="grid">${PHOTOS.map(([id,l,req])=>`<div class="${id==='pPass'?'full':''}" id="w-${id}"><div class="drop"><span class="ph" id="t-${id}">+</span><span style="flex:1"><b>${l}</b> ${req?'<span class="req">Required</span>':'<span class="opt">Optional</span>'}<br><span class="hint" id="s-${id}">Take a photo or choose one</span>
+   <span class="pbtns"><label class="btn sm" for="${id}-cam">📷 Take photo</label><label class="btn alt sm" for="${id}">Choose photo</label>${req?'':`<button type="button" class="btn alt sm hide" id="rm-${id}">Remove</button>`}</span></span>
+   <input id="${id}-cam" type="file" accept="image/*" capture="environment"><input id="${id}" type="file" accept="image/*"></div></div>`).join('')}</div><p class="hint">Place the card on a flat surface in good light. Make sure all four corners are visible and the text is readable, with no glare.</p></section>
+  <section class="card"><h2>3. Read the agreement</h2><div class="terms">${termsHTML(A)}</div>
+   <label class="check" id="w-agree"><input type="checkbox" id="agree"><span>I have read, understood and accept all terms and conditions of this Agreement.</span></label>
+   <label class="check" id="w-legal"><input type="checkbox" id="legal"><span>I hold a current, valid driver's licence and am legally permitted to drive in Australia.</span></label></section>
+  <section class="card"><h2>4. Sign</h2>
+   <label class="check" id="w-esign"><input type="checkbox" id="esign"><span>I agree to sign this Agreement electronically. My signature below has the same effect as signing a paper copy, and I agree to receive my copy electronically.</span></label>
+   <p class="hint" style="margin:10px 0 0">Your signature is important. Sign clearly with your finger, as you would on paper. For more room, tap <b>Sign full screen</b> or turn your phone sideways.</p>
+   <div class="pad" id="w-sig"><canvas id="sig"></canvas><i class="x">✕</i><span>Sign here with your finger</span></div>
+   <div class="row"><button class="btn sm" id="fsOpen" type="button">Sign full screen</button><button class="btn alt sm" id="clear" type="button">Clear signature</button></div>
+   <p class="msg" id="sigMsg" style="margin-top:8px"></p></section>
+  <section class="card hide" id="done"></section>`;
+  $('#bar').classList.remove('hide');
+  $('#mainBtn').textContent = 'Sign agreement';
+  $('#mainBtn').onclick = finish;
+  const draft = store.get('pra-cust') || {};
+  CUST.forEach(([id])=>{ const el=$('#'+id); if(draft[id]) el.value=draft[id]; el.oninput=()=>{ draft[id]=el.value; store.set('pra-cust',draft); $('#w-'+id).classList.remove('err'); }; });
+  PHOTOS.forEach(([id])=>{ [id,id+'-cam'].forEach(i=>{ $('#'+i).onchange = e => { loadPhoto(id, e.target.files[0]); e.target.value=''; }; }); const rm=$('#rm-'+id); if(rm) rm.onclick=()=>{ delete photos[id]; $('#t-'+id).outerHTML='<span class="ph" id="t-'+id+'">+</span>'; $('#s-'+id).textContent='Take a photo or choose one'; rm.classList.add('hide'); }; });
+  ['agree','legal'].forEach(id=>$('#'+id).onchange=()=>$('#w-'+id).classList.remove('err'));
+  sig = setupPad();
+  let fsig = null;
+  $('#fsOpen').onclick = () => { $('#fs').classList.remove('hide'); document.body.classList.add('fsopen'); const nm=$('#rName').value.trim(); $('#fsName').textContent = (nm? nm+', sign' : 'Sign') + ' with your finger and take your time. Turning your phone sideways gives you more room.'; if(!fsig) fsig = setupPad('fsig','w-fsig','fclear'); };
+  const closeFs = () => { $('#fs').classList.add('hide'); document.body.classList.remove('fsopen'); };
+  $('#fcancel').onclick = closeFs;
+  $('#fdone').onclick = () => { const t = fsig && !fsig.empty && trimCanvas(fsig.c); if(!t){ $('#w-fsig').classList.add('err'); return; }
+    const c=sig.c, k=c.getContext('2d'), r=c.getBoundingClientRect(); k.clearRect(0,0,c.width,c.height); const pad=16, sc=Math.min((r.width-2*pad)/t.width*(window.devicePixelRatio||1),(r.height-60)/t.height*(window.devicePixelRatio||1)); const dw=t.width*sc/(window.devicePixelRatio||1), dh=t.height*sc/(window.devicePixelRatio||1);
+    k.drawImage(t,(r.width-dw)/2,Math.max(8,(r.height-50-dh)/2),dw,dh); sig.empty=false; $('#w-sig').classList.remove('err'); $('#sigMsg').style.display='none'; closeFs(); };
+}
+
+function loadPhoto(id, f){
+  if(!f) return;
+  const img = new Image(), url = URL.createObjectURL(f);
+  img.onload = () => {
+    const m = 1600, k = Math.min(1, m/Math.max(img.width,img.height));
+    const c = document.createElement('canvas'); c.width = Math.round(img.width*k); c.height = Math.round(img.height*k);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    c.toBlob(b => { photos[id] = {blob:b, img:c}; const t=$('#t-'+id); t.outerHTML = `<img id="t-${id}" src="${URL.createObjectURL(b)}" alt="">`; $('#s-'+id).innerHTML = '<span class="ok">✓ Added</span> · take or choose again to change'; $('#w-'+id).classList.remove('err'); const rm=$('#rm-'+id); if(rm) rm.classList.remove('hide'); }, 'image/jpeg', .85);
+    URL.revokeObjectURL(url);
+  };
+  img.onerror = () => { $('#s-'+id).textContent = 'That photo could not be opened — please try another.'; };
+  img.src = url;
+}
+
+function setupPad(cid='sig', wid='w-sig', clid='clear', onEnd){
+  const c = $('#'+cid), x = c.getContext('2d'); let drawing=false, last=null; const s = {c, empty:true, strokes:[]};
+  const size = () => { const r=c.getBoundingClientRect(), d=window.devicePixelRatio||1; const old = s.empty?null:c.toDataURL(); c.width=r.width*d; c.height=r.height*d; x.setTransform(d,0,0,d,0,0); x.lineWidth=2.6; x.lineCap='round'; x.lineJoin='round'; x.strokeStyle='#0a1a4a'; if(old){const i=new Image();i.onload=()=>x.drawImage(i,0,0,r.width,r.height);i.src=old;} };
+  size(); s.ro = new ResizeObserver(size); s.ro.observe(c);
+  const pt = e => { const r=c.getBoundingClientRect(); return [e.clientX-r.left, e.clientY-r.top]; };
+  c.onpointerdown = e => { drawing=true; last=pt(e); s.strokes.push([last.slice()]); c.setPointerCapture(e.pointerId); };
+  c.onpointermove = e => { if(!drawing) return; const p=pt(e); x.beginPath(); x.moveTo(...last); x.lineTo(...p); x.stroke(); last=p; const st=s.strokes[s.strokes.length-1]; if(st) st.push(p.slice()); s.empty=false; $('#'+wid).classList.remove('err'); };
+  c.onpointerup = c.onpointercancel = () => { if(drawing && onEnd) onEnd(s); drawing=false; };
+  $('#'+clid).onclick = () => { x.clearRect(0,0,c.width,c.height); s.empty=true; s.strokes=[]; if(onEnd) onEnd(s); };
+  s.drawStrokes = n => { const r=c.getBoundingClientRect(); if(!n||!n.length||!r.width) return; const b=sigBox(n), sc=Math.min((r.width-40)/(b.w||1),(r.height-60)/(b.h||1),3); x.clearRect(0,0,c.width,c.height); s.strokes=[]; n.forEach(st=>{ const q=st.map(([a,bb])=>[20+(a-b.x)*sc,15+(bb-b.y)*sc]); s.strokes.push(q); x.beginPath(); x.moveTo(...q[0]); q.forEach(pp=>x.lineTo(...pp)); if(q.length===1) x.lineTo(q[0][0]+.5,q[0][1]); x.stroke(); }); s.empty=false; };
+  s.load = url => { const i=new Image(); i.onload=()=>{ const r=c.getBoundingClientRect(); x.drawImage(i,0,0,r.width,r.height); s.empty=false; }; i.src=url; };
+  return s;
+}
+/* crop a signature canvas to the ink, with a little padding */
+function trimCanvas(c){ if(!c) return null; if(!(c instanceof HTMLCanvasElement)){ const t=document.createElement('canvas'); t.width=c.width; t.height=c.height; t.getContext('2d').drawImage(c,0,0); c=t; } const x=c.getContext('2d'), w=c.width, h=c.height, d=x.getImageData(0,0,w,h).data; let x0=w,y0=h,x1=-1,y1=-1;
+  for(let yy=0;yy<h;yy++) for(let xx=0;xx<w;xx++){ const q=(yy*w+xx)*4; if(d[q+3]>20 && d[q]+d[q+1]+d[q+2]<600){ if(xx<x0)x0=xx; if(xx>x1)x1=xx; if(yy<y0)y0=yy; if(yy>y1)y1=yy; } }
+  if(x1<0) return null; const p=Math.round(Math.max(w,h)*0.02); x0=Math.max(0,x0-p); y0=Math.max(0,y0-p); x1=Math.min(w-1,x1+p); y1=Math.min(h-1,y1+p);
+  const o=document.createElement('canvas'); o.width=x1-x0+1; o.height=y1-y0+1; o.getContext('2d').drawImage(c,x0,y0,o.width,o.height,0,0,o.width,o.height); o.rel={w:(x1-x0)/w,h:(y1-y0)/h}; return o; }
+/* signature as pen strokes: small enough to fit in a link */
+function sigBox(n){ let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9; n.forEach(st=>st.forEach(([a,b])=>{ x0=Math.min(x0,a); y0=Math.min(y0,b); x1=Math.max(x1,a); y1=Math.max(y1,b); })); return {x:x0,y:y0,w:x1-x0,h:y1-y0}; }
+function sigEncode(strokes){ if(!strokes||!strokes.length) return null; const b=sigBox(strokes), sc=300/Math.max(b.w,b.h,1); return strokes.map(st=>{ const out=[]; let lx=-99,ly=-99; st.forEach(([a,bb],i)=>{ const X=Math.round((a-b.x)*sc), Y=Math.round((bb-b.y)*sc); if(i===0||i===st.length-1||Math.hypot(X-lx,Y-ly)>=3){ out.push([X,Y]); lx=X; ly=Y; } }); return out; }); }
+function sigCanvas(n){ if(!n||!n.length) return null; const b=sigBox(n), k=2, pad=12, c=document.createElement('canvas'); c.width=(b.w+2*pad)*k; c.height=(b.h+2*pad)*k; const x=c.getContext('2d'); x.lineWidth=3.2*k; x.lineCap='round'; x.lineJoin='round'; x.strokeStyle='#0a1a4a'; n.forEach(st=>{ x.beginPath(); x.moveTo((st[0][0]-b.x+pad)*k,(st[0][1]-b.y+pad)*k); st.forEach(([a,bb])=>x.lineTo((a-b.x+pad)*k,(bb-b.y+pad)*k)); if(st.length===1) x.lineTo((st[0][0]-b.x+pad)*k+1,(st[0][1]-b.y+pad)*k); x.stroke(); }); return c; }
+const b64u = u8 => { let s=''; u8.forEach(v=>s+=String.fromCharCode(v)); return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); };
+const unb64u = t => { const s=atob(t.replace(/-/g,'+').replace(/_/g,'/')); const u=new Uint8Array(s.length); for(let i=0;i<s.length;i++) u[i]=s.charCodeAt(i); return u; };
+async function packData(o){ const raw=new TextEncoder().encode(JSON.stringify(o)); try{ const cs=new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw')); return 'z'+b64u(new Uint8Array(await new Response(cs).arrayBuffer())); }catch(e){ return 'j'+b64u(raw); } }
+async function unpackData(t){ const kind=t[0], u=unb64u(t.slice(1)); let raw=u; if(kind==='z'){ const ds=new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw')); raw=new Uint8Array(await new Response(ds).arrayBuffer()); } return JSON.parse(new TextDecoder().decode(raw)); }
+/* shrink a signature canvas to a small PNG for the link */
+function smallSig(s){ if(s.empty) return ''; const t=trimCanvas(s.c)||s.c; const o=document.createElement('canvas'); o.width=300; o.height=100; const k=o.getContext('2d'); k.fillStyle='#fff'; k.fillRect(0,0,300,100); const sc=Math.min(300/t.width,100/t.height); k.drawImage(t,(300-t.width*sc)/2,(100-t.height*sc)/2,t.width*sc,t.height*sc); return o.toDataURL('image/jpeg',.45); }
+const loadImg = url => new Promise(r=>{ if(!url) return r(null); const i=new Image(); i.onload=()=>r(i); i.onerror=()=>r(null); i.src=url; });
+async function sha256(t){ try{ const b=await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(v=>v.toString(16).padStart(2,'0')).join(''); }catch(e){ let h=0; for(const ch of t) h=(h*31+ch.charCodeAt(0))|0; return (h>>>0).toString(16).padStart(8,'0'); } }
+
+async function finish(){
+  if(A.exp && Date.now() > A.exp){ expiredView(); window.scrollTo(0,0); return; }
+  const bad = [];
+  CUST.forEach(([id,l])=>{ if(!$('#'+id).value.trim()){ bad.push(id); } });
+  PHOTOS.forEach(([id,,req])=>{ if(req && !photos[id]) bad.push(id); });
+  ['agree','legal','esign'].forEach(id=>{ if(!$('#'+id).checked) bad.push(id); });
+  if(sig.empty) bad.push('sig');
+  else { const t=trimCanvas(sig.c); if(!t || (t.rel.w<0.22 && t.rel.h<0.22)){ bad.push('sig'); setTimeout(()=>{ $('#sigMsg').textContent='Your signature is too small. Please clear it and sign larger, or tap Sign full screen.'; $('#sigMsg').style.display='block'; },0); } }
+  document.querySelectorAll('.err').forEach(e=>e.classList.remove('err'));
+  bad.forEach(id=>$('#w-'+id).classList.add('err'));
+  const m = $('#msg');
+  if(bad.length){ m.textContent = 'Please complete the parts marked in red.'; m.style.display='block'; $('#w-'+bad[0]).scrollIntoView({behavior:'smooth',block:'center'}); return; }
+  m.style.display='none';
+  $('#mainBtn').disabled = true; $('#mainBtn').textContent = 'Preparing your signed PDF…';
+  const R = {}; CUST.forEach(([id])=>R[id]=$('#'+id).value.trim());
+  R.signedAt = new Date();
+  R.sigData = sig.c.toDataURL('image/png');
+  R.hash = await sha256(JSON.stringify({A, R:{...R, signedAt:R.signedAt.toISOString()}, terms:sections(A)}));
+  R.oImg = A.sg ? sigCanvas(A.sg) : await loadImg(A.oSig);
+  const ph=[]; for(const [id] of PHOTOS){ if(!photos[id]){ ph.push('not provided'); continue; } const buf=await photos[id].blob.arrayBuffer(); try{ const d=await crypto.subtle.digest('SHA-256',buf); ph.push([...new Uint8Array(d)].slice(0,6).map(v=>v.toString(16).padStart(2,'0')).join('')); }catch(e){ ph.push('-'); } }
+  R.photoHash = 'Licence front '+ph[0]+' · Licence back '+ph[1]+' · Passport '+ph[2];
+  try{ await Promise.all(['500 24px Jost','400 21px Jost','600 21px Jost','700 20px Jost'].map(f=>document.fonts.load(f))); }catch(e){}
+  const pages = renderPages(R);
+  const blobs = await Promise.all(pages.map(p=>new Promise(r=>p.toBlob(r,'image/jpeg',.88))));
+  const pdf = await makePDF(blobs);
+  const base = 'Rental-Agreement-' + (A.ref||'') + '-' + R.rName.replace(/[^a-z0-9]+/gi,'-');
+  files = [new File([pdf], base + '.pdf', {type:'application/pdf'})];
+  PHOTOS.forEach(([id,l])=>photos[id] && files.push(new File([photos[id].blob], base+'-'+l.replace(/[^a-z]+/gi,'-')+'.jpg', {type:'image/jpeg'})));
+  try{ localStorage.removeItem('pra-cust'); }catch(e){}
+  showDone(R, blobs);
+}
+
+/* Build a PDF from A4 page JPEGs (no library needed) */
+async function makePDF(jpegs){
+  const enc = new TextEncoder(), parts = [], offs = []; let len = 0;
+  const push = x => { const b = typeof x==='string' ? enc.encode(x) : x; parts.push(b); len += b.length; };
+  const obj = (n, body) => { offs[n] = len; push(`${n} 0 obj\n`); body(); push('\nendobj\n'); };
+  const N = jpegs.length, W = 595.28, H = 841.89;
+  push('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+  obj(1, ()=>push('<< /Type /Catalog /Pages 2 0 R >>'));
+  obj(2, ()=>push(`<< /Type /Pages /Count ${N} /Kids [${jpegs.map((_,i)=>`${3+i*3} 0 R`).join(' ')}] >>`));
+  for(let i=0;i<N;i++){
+    const bytes = new Uint8Array(await jpegs[i].arrayBuffer()), p = 3+i*3, im = p+1, ct = p+2;
+    const draw = `q ${W} 0 0 ${H} 0 0 cm /Im0 Do Q`;
+    obj(p, ()=>push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /XObject << /Im0 ${im} 0 R >> >> /Contents ${ct} 0 R >>`));
+    obj(im, ()=>{ push(`<< /Type /XObject /Subtype /Image /Width 1240 /Height 1754 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${bytes.length} >>\nstream\n`); push(bytes); push('\nendstream'); });
+    obj(ct, ()=>push(`<< /Length ${draw.length} >>\nstream\n${draw}\nendstream`));
+  }
+  const total = 3 + N*3, xref = len;
+  push(`xref\n0 ${total}\n0000000000 65535 f \n` + offs.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join(''));
+  push(`trailer\n<< /Size ${total} /Root 1 0 R /Info << /Title (Private Vehicle Rental Agreement ${A.ref||''}) /Producer (Rental Agreement) >> >>\nstartxref\n${xref}\n%%EOF`);
+  return new Blob(parts, {type:'application/pdf'});
+}
+
+function summary(R){
+  const car = [A.year,A.make,A.model].filter(Boolean).join(' ');
+  return `SIGNED RENTAL AGREEMENT – Private (Owner: ${A.oName||''})\nRef: ${A.ref||''}\nFingerprint: ${R.hash.slice(0,16)}\nRenter: ${R.rName}\nPhone: ${R.rPhone}\nEmail: ${R.rEmail}\nAddress: ${R.rAddr}\nDOB: ${R.rDob}\nLicence: ${R.rLic} (${R.rState}), exp ${R.rExp}\nVehicle: ${car} ${A.rego||''}\nPeriod: ${fmtDT(A.start)} → ${fmtDT(A.end)}\nRate: ${money(A.rate)} per ${A.per} · Bond ${money(A.bond)} · Total ${money(A.total)}\nSigned: ${R.signedAt.toLocaleString('en-AU')}`;
+}
+
+function showDone(R, blobs){
+  const canShare = navigator.canShare && navigator.canShare({files});
+  const url = URL.createObjectURL(files[0]);
+  const OE = A.oEmail || (PV ? PV_EMAIL : 'rubelhowlader.bd@gmail.com'); const W = who(A);
+  const subj = 'Signed rental agreement ' + (A.ref||'') + ' – ' + R.rName;
+  const mail = 'mailto:' + OE + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(summary(R) + '\n\nI have attached my signed agreement and ID photos.');
+  const d = $('#done'); d.classList.remove('hide');
+  d.innerHTML = `<h2>Signed ✓ — now send it to ${esc(W)}</h2>
+   <p class="hint" style="margin-top:-6px">Agreement ${esc(A.ref||'')} · PDF, ${blobs.length} pages</p>
+   <div class="thumbs">${blobs.map(b=>`<img src="${URL.createObjectURL(b)}" alt="Agreement page">`).join('')}</div>
+   <p style="margin:14px 0 8px;font-weight:600">How would you like to send it?</p>
+   <div class="row" role="tablist" style="margin:0 0 6px;flex-wrap:nowrap"><button class="btn sm" id="viaWa" type="button" aria-pressed="true">WhatsApp</button><button class="btn alt sm" id="viaEm" type="button" aria-pressed="false">Email</button></div>
+   <div id="paneWa">
+    <div class="step"><b>1</b><div style="flex:1"><p style="margin:0 0 8px">Send your details by WhatsApp. This opens a chat with ${esc(W)} — tap send, then come back here.</p><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${OWNER_WA}?text=${encodeURIComponent(summary(R))}">Send details on WhatsApp</a></div></div>
+    <div class="step"><b>2</b><div style="flex:1"><p style="margin:0 0 8px">${canShare?'Send the signed PDF and your ID photos. Choose <b>WhatsApp</b>, then pick the <b>'+esc(W)+'</b> chat.':'Save the signed PDF and your ID photos, then attach them in the WhatsApp chat with '+esc(W)+' (0450 426 747).'}</p>
+    <button class="btn" data-send type="button">${canShare?'Send signed PDF &amp; ID photos':'Save signed PDF &amp; ID photos'}</button></div></div>
+   </div>
+   <div id="paneEm" class="hide">
+    <div class="step"><b>1</b><div style="flex:1"><p style="margin:0 0 8px">${canShare?'Tap below, choose your <b>email app</b> (Mail, Gmail or Outlook), and send it to:':'Save the signed PDF and your ID photos to your device first.'}</p>
+    ${canShare?`<p class="linkbox" style="font-size:16px;font-weight:600;margin:0 0 8px">${esc(OE)}</p><div class="row" style="margin:0 0 8px"><button class="btn alt sm" type="button" id="copyEm" style="flex:0 0 auto">Copy email address</button></div>`:''}
+    <button class="btn" data-send type="button">${canShare?'Email signed PDF &amp; ID photos':'Save signed PDF &amp; ID photos'}</button></div></div>
+    <div class="step"><b>2</b><div style="flex:1"><p style="margin:0 0 8px">${canShare?'Not sure it went through? Send us your details by email as well.':'Open an email to '+esc(W)+' with your details filled in, then <b>attach the files you saved</b> and send.'}</p><a class="btn alt" href="${mail}">Email my details to ${esc(W)}</a><p class="hint">Goes to ${esc(OE)}</p></div></div>
+   </div>
+   <p class="hint" id="shareNote"></p>
+   <div class="step"><b>✓</b><div style="flex:1"><p style="margin:0 0 8px">Keep a copy for yourself. You can also email it to yourself using the send button above.</p><a class="btn alt" href="${url}" download="${esc(files[0].name)}" target="_blank" rel="noopener">Open / save my copy</a></div></div>`;
+  const pick = em => { $('#paneWa').classList.toggle('hide',em); $('#paneEm').classList.toggle('hide',!em); $('#viaWa').className='btn sm'+(em?' alt':''); $('#viaEm').className='btn sm'+(em?'':' alt'); $('#viaWa').setAttribute('aria-pressed',String(!em)); $('#viaEm').setAttribute('aria-pressed',String(em)); };
+  $('#viaWa').onclick = () => pick(false); $('#viaEm').onclick = () => pick(true);
+  if($('#copyEm')) $('#copyEm').onclick = async () => { try{ await navigator.clipboard.writeText(OE); $('#shareNote').innerHTML='<span class="ok">Email address copied.</span>'; }catch(e){ $('#shareNote').textContent='Email address: '+OE; } };
+  d.querySelectorAll('[data-send]').forEach(btn => btn.onclick = async () => {
+    if(canShare){ try{ await navigator.share({files, title:subj, text:'Signed rental agreement for '+W+' ('+OE+')'}); $('#shareNote').innerHTML='<span class="ok">Sent. Thank you!</span>'; }catch(e){ if(e.name!=='AbortError') saveAll(); } }
+    else saveAll();
+  });
+  $('#bar').classList.add('hide');
+  d.scrollIntoView({behavior:'smooth'});
+}
+function saveAll(){ files.forEach((f,i)=>setTimeout(()=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(f); a.download=f.name; document.body.appendChild(a); a.click(); a.remove(); }, i*400)); $('#shareNote').textContent='Files saved to your downloads. Now attach them to your message to '+who(A)+'.'; }
+
+/* ---------- Render signed agreement to A4 images ---------- */
+function renderPages(R){
+  const W=1240, H=1754, M=90, pages=[]; let c, x, y;
+  const F = (w,s) => `${w} ${s}px Jost, Futura, Arial, sans-serif`;
+  const FD = (w,s) => `${w} ${s}px Jost, Futura, Arial, sans-serif`;
+  const newPage = () => { c=document.createElement('canvas'); c.width=W; c.height=H; x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,W,H);
+    x.fillStyle='#0a0a0b'; x.fillRect(0,0,W,120); x.fillStyle='#e2642a'; x.fillRect(0,120,W,5); if(PV){ x.font=F(600,28); x.fillStyle='#f4f1eb'; x.fillText('Vehicle Rental',M,56); x.font=F(400,17); x.fillStyle='#a7a197'; x.fillText('Owner to Renter · Darwin NT',M,84); }
+    x.font=F(600,20); x.fillStyle='#f4f1eb'; x.textAlign='right'; x.fillText(PV?'Private Rental Agreement':'Car Rental Agreement',W-M,56); x.font=F(400,17); x.fillStyle='#a7a197'; x.fillText((A.ref||'')+' · 0450 426 747',W-M,84); x.textAlign='left'; pages.push(c); y=165; };
+  const need = h => { if(y+h > H-90) newPage(); };
+  const wrap = (t, font, maxW) => { x.font=font; const out=[]; for(const para of String(t).split('\n')){ let line=''; for(const w of para.split(' ')){ const tst=line?line+' '+w:w; if(x.measureText(tst).width>maxW && line){ out.push(line); line=w; } else line=tst; } out.push(line); } return out; };
+  const text = (t, {size=21, weight=400, indent=0, gap=8, color='#141414', lh=1.42, display=false}={}) => { const font=(display?FD:F)(weight,size); const lines=wrap(t,font,W-2*M-indent); for(const l of lines){ need(size*lh); x.font=font; x.fillStyle=color; x.fillText(l,M+indent,y+size); y+=size*lh; } y+=gap; };
+  const head = t => { need(70); y+=10; text(t,{size:24,weight:500,gap:4,display:true}); x.fillStyle='#e2642a'; x.fillRect(M,y-2,60,4); y+=14; };
+  const kv = rows => { for(const [k,v] of rows){ const vl=wrap(v||'—',F(600,21),W-2*M-380); need(vl.length*30+10); x.font=F(400,20); x.fillStyle='#5b5b5b'; x.fillText(k,M,y+21); x.font=F(600,21); x.fillStyle='#141414'; vl.forEach((l,i)=>x.fillText(l,M+380,y+21+i*30)); y+=vl.length*30+8; x.fillStyle='#e6e2da'; x.fillRect(M,y-2,W-2*M,1); y+=6; } y+=6; };
+  const bullets = (arr, num) => arr.forEach((t,i)=>{ const lines=wrap(t,F(400,21),W-2*M-40); need(lines.length*30); x.font=F(400,21); x.fillStyle='#141414'; x.fillText(num?(i+1)+'.':'•',M+4,y+21); lines.forEach((l,j)=>x.fillText(l,M+40,y+21+j*30)); y+=lines.length*30+6; });
+
+  newPage();
+  text(PV?'Private Vehicle Rental Agreement':'Car Rental Agreement',{size:40,weight:500,gap:4,display:true});
+  text('Reference '+(A.ref||'')+'. This Agreement is made on '+R.signedAt.toLocaleDateString('en-AU',{day:'numeric',month:'long',year:'numeric'})+'.',{color:'#5b5b5b',gap:16});
+  head('Owner (Lessor)'); kv([['Name',A.oName],...(A.oSigner?[['Signed by',A.oSigner+(PV&&A.oSigner===A.oName?' (Owner)':', Authorised Representative')]]:[]),['Phone',A.oPhone],['Address',A.oAddr],['Email',A.oEmail],['Alt. contact',A.oAlt]]);
+  head('Renter (Lessee)'); kv([['Name',R.rName],['Phone',R.rPhone],['Address',R.rAddr],['Email',R.rEmail],['Date of birth',R.rDob],["Driver's licence number",R.rLic],['Licence expiry date',R.rExp],['Issuing state / territory',R.rState]]);
+  for(const s of sections(A)){ head(s.h); (s.pre||[]).forEach(t=>text(t)); if(s.kv) kv(s.kv); (s.p||[]).forEach(t=>text(t)); if(s.n) bullets(s.n,true); if(s.b) bullets(s.b); (s.p3||[]).forEach(t=>text(t)); (s.p2||[]).forEach(t=>text(t)); }
+
+  need(500); head('18. Signatures'); need(400);
+  const top=y, half=(W-2*M-40)/2;
+  const oRole = PV ? (A.oSigner && A.oSigner!==A.oName ? 'Authorised Representative of '+A.oName+' (Owner)' : 'Registered owner of the vehicle') : '';
+  [[M,'OWNER (LESSOR)',A.oSigner||A.oName,trimCanvas(R.oImg)||R.oImg,A.made?new Date(A.made):null,oRole],[M+half+40,'RENTER (LESSEE)',R.rName,trimCanvas(sig.c)||sig.c,R.signedAt,'']].forEach(([sx,t,n,img,dt,role])=>{
+    x.strokeStyle='#cfc9be'; x.lineWidth=2; x.strokeRect(sx,top,half,370);
+    x.font=F(700,20); x.fillStyle='#141414'; x.fillText(t,sx+20,top+36);
+    x.font=F(400,19); x.fillStyle='#5b5b5b'; x.fillText('Name: ',sx+20,top+72); x.fillStyle='#141414'; x.font=F(600,19); x.fillText(n||'',sx+90,top+72);
+    if(role){ x.font=F(400,16); x.fillStyle='#5b5b5b'; wrap(role,F(400,16),half-40).slice(0,2).forEach((l,i)=>x.fillText(l,sx+20,top+98+i*20)); }
+    const iy = role ? 140 : 92, ih0 = role ? 155 : 200;
+    if(img){ const iw=img.width, ih=img.height, k=Math.min((half-40)/iw, ih0/ih); x.drawImage(img,sx+20,top+iy+(ih0-ih*k)/2,iw*k,ih*k); }
+    else { x.font=F(400,17); x.fillStyle='#8a8a8a'; x.fillText('To be signed by the Owner at vehicle pickup',sx+20,top+200); }
+    x.fillStyle='#bbb'; x.fillRect(sx+20,top+305,half-40,1.5); x.font=F(400,17); x.fillStyle='#5b5b5b'; x.fillText('Signature',sx+20,top+328);
+    x.fillText('Date: '+(img&&dt?dt.toLocaleString('en-AU',{timeZone:'Australia/Darwin'}):'________________'),sx+20,top+356);
+  });
+  y=top+400;
+  head('Electronic signing record');
+  kv([['Agreement reference',A.ref],['Agreement issued by Owner',A.made?new Date(A.made).toLocaleString('en-AU',{timeZone:'Australia/Darwin'})+' (Darwin time)':''],['Link valid until',A.exp?new Date(A.exp).toLocaleString('en-AU',{timeZone:'Australia/Darwin'})+' (Darwin time)':''],['Signed by Renter',R.signedAt.toLocaleString('en-AU',{timeZone:'Australia/Darwin'})+' (Darwin time)'],['Renter confirmations','Read and accepted all terms · Holds a valid licence and may drive in Australia · Consented to sign and receive this Agreement electronically'],['Identity evidence','Driver licence (front and back)'+(photos.pPass?' and passport':'')+' photos supplied by the Renter and sent to the Owner with this Agreement'],['ID photo fingerprints',R.photoHash||''],['Document fingerprint (SHA-256)',R.hash.slice(0,32)+' '+R.hash.slice(32)],['Device',navigator.userAgent.slice(0,160)]]);
+  text('The fingerprint is calculated from the agreement terms, rental details and Renter details at the moment of signing. The same fingerprint is sent to the Owner by WhatsApp, so any later change to this document can be detected.',{size:16,color:'#5b5b5b'});
+
+  pages.forEach((pc,i)=>{ const k=pc.getContext('2d'); k.fillStyle='#e6e2da'; k.fillRect(M,H-70,W-2*M,1); k.font=F(400,15); k.fillStyle='#8a8a8a'; k.textAlign='left'; k.fillText('Ref '+(A.ref||'')+' · Fingerprint '+R.hash.slice(0,16)+' · Initialled: '+R.rName,M,H-42); k.textAlign='right'; k.fillText('Page '+(i+1)+' of '+pages.length,W-M,H-42); k.textAlign='left'; });
+  return pages;
+}
+
+/* ---------- Route ---------- */
+addEventListener('hashchange', () => location.reload());
+addEventListener('pageshow', e => { if(e.persisted) location.reload(); });
+const m = location.hash.match(/^#a=([^~]+)(?:~(.+))?$/);
+const sp = location.pathname.match(/^\/[sp]\/([A-Za-z0-9_-]+)/);
+const expiredView = () => { $('#app').innerHTML='<h1>This link has expired</h1><p class="lead">Agreement links are valid for 24 hours. Please contact '+who(A)+' on 0450 426 747 (call or WhatsApp) for a new link.</p><a class="btn wa" href="https://wa.me/'+OWNER_WA+'?text='+encodeURIComponent('Hi, my rental agreement link has expired ('+(A&&A.ref||'')+'). Could you please send me a new one?')+'" target="_blank" rel="noopener">Ask for a new link on WhatsApp</a>'; $('#bar').classList.add('hide'); };
+if(m){ try{ A = dec(m[1]); if(m[2]) A.oSig = 'data:image/jpeg;base64,' + m[2].replace(/-/g,'+').replace(/_/g,'/'); if(A.exp && Date.now() > A.exp) expiredView(); else custView(); }catch(e){ $('#app').innerHTML='<h1>Link not working</h1><p class="lead">Please ask '+who(A)+' to send the agreement link again — call or WhatsApp 0450 426 747.</p>'; } }
+else if(sp){ unpackData(sp[1]).then(o=>{ A=o; for(const k of ['oName','oSigner','oPhone','oAddr','oEmail','oAlt','make','model','year','color','rego','vin','start','end','pickup','ret','rate','per','bond','total','pay','fuel','odo','kmLimit','kmCharge','rsa','fuelFee','ins','excess','late','clean','key','ext','int','damage']) if(A[k]==null) A[k]=''; if(A.exp && Date.now() > A.exp) expiredView(); else custView(); }).catch(()=>{ $('#app').innerHTML='<h1>Link not working</h1><p class="lead">This link looks incomplete. Please ask '+who(A)+' to send it again — call or WhatsApp 0450 426 747.</p>'; }); }
+else ownerView();
+}
+</script>
+</body>
+</html>

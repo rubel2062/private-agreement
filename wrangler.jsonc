@@ -1,0 +1,11 @@
+{
+  // Cloudflare Workers config for the private (owner-to-renter) rental agreement site.
+  // Static files only: free plan, no server code, no paid features.
+  "name": "private-rental-agreement",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./",
+    // Customer links under /p/... serve index.html.
+    "not_found_handling": "single-page-application"
+  }
+}
