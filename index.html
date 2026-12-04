@@ -204,7 +204,9 @@ async function makeLink(){
   d.ref = (PV?'PVT-':'GNT-') + Date.now().toString(36).toUpperCase();
   d.exp = Date.now() + 24*60*60*1000;
   for(const k in d) if(d[k]==='') delete d[k];
-  const url = location.origin + (PV?'/p/':'/s/') + await packData(d);
+  const packed = await packData(d);
+  let url = location.origin + (PV?'/p/':'/s/') + packed;
+  try{ const r = await fetch('/api/link',{method:'POST',body:packed}); if(r.ok){ const j = await r.json(); if(j.id) url = location.origin + (PV?'/p/':'/s/') + j.id; } }catch(e){}
   const car = [d.year,d.make,d.model].filter(Boolean).join(' ') || 'your rental car';
   const expTxt = new Date(d.exp).toLocaleString('en-AU',{timeZone:'Australia/Darwin',weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
   const text = `Hi, this is ${who(d)}. Please fill in and sign your rental agreement for ${car}: ${url}\n\nThis link is valid for 24 hours (until ${expTxt}, Darwin time).`;
@@ -518,7 +520,7 @@ const m = location.hash.match(/^#a=([^~]+)(?:~(.+))?$/);
 const sp = location.pathname.match(/^\/[sp]\/([A-Za-z0-9_-]+)/);
 const expiredView = () => { $('#app').innerHTML='<h1>This link has expired</h1><p class="lead">Agreement links are valid for 24 hours. Please contact '+who(A)+' on 0450 426 747 (call or WhatsApp) for a new link.</p><a class="btn wa" href="https://wa.me/'+OWNER_WA+'?text='+encodeURIComponent('Hi, my rental agreement link has expired ('+(A&&A.ref||'')+'). Could you please send me a new one?')+'" target="_blank" rel="noopener">Ask for a new link on WhatsApp</a>'; $('#bar').classList.add('hide'); };
 if(m){ try{ A = dec(m[1]); if(m[2]) A.oSig = 'data:image/jpeg;base64,' + m[2].replace(/-/g,'+').replace(/_/g,'/'); if(A.exp && Date.now() > A.exp) expiredView(); else custView(); }catch(e){ $('#app').innerHTML='<h1>Link not working</h1><p class="lead">Please ask '+who(A)+' to send the agreement link again — call or WhatsApp 0450 426 747.</p>'; } }
-else if(sp){ unpackData(sp[1]).then(o=>{ A=o; for(const k of ['oName','oSigner','oPhone','oAddr','oEmail','oAlt','make','model','year','color','rego','vin','start','end','pickup','ret','rate','per','bond','total','pay','fuel','odo','kmLimit','kmCharge','rsa','fuelFee','ins','excess','late','clean','key','ext','int','damage']) if(A[k]==null) A[k]=''; if(A.exp && Date.now() > A.exp) expiredView(); else custView(); }).catch(()=>{ $('#app').innerHTML='<h1>Link not working</h1><p class="lead">This link looks incomplete. Please ask '+who(A)+' to send it again — call or WhatsApp 0450 426 747.</p>'; }); }
+else if(sp){ (sp[1].length<=12 ? fetch('/api/link/'+sp[1]).then(r=>{ if(!r.ok) throw 0; return r.text(); }) : Promise.resolve(sp[1])).then(unpackData).then(o=>{ A=o; for(const k of ['oName','oSigner','oPhone','oAddr','oEmail','oAlt','make','model','year','color','rego','vin','start','end','pickup','ret','rate','per','bond','total','pay','fuel','odo','kmLimit','kmCharge','rsa','fuelFee','ins','excess','late','clean','key','ext','int','damage']) if(A[k]==null) A[k]=''; if(A.exp && Date.now() > A.exp) expiredView(); else custView(); }).catch(()=>{ $('#app').innerHTML='<h1>Link not working</h1><p class="lead">This link looks incomplete. Please ask '+who(A)+' to send it again — call or WhatsApp 0450 426 747.</p>'; }); }
 else ownerView();
 }
 </script>

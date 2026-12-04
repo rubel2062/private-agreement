@@ -1,4 +1,4 @@
 .git
 .assetsignore
 wrangler.jsonc
-_redirects
+worker.js
